@@ -1,0 +1,57 @@
+---
+title: Sandbox Tools
+description: Alat bantu testing di lingkungan sandbox
+---
+
+# Sandbox Tools
+
+Lingkungan sandbox memungkinkan Anda menguji semua skenario pembayaran tanpa transaksi uang sungguhan.
+
+## Kredensial sandbox
+
+Dapatkan kredensial sandbox di **Dashboard → Settings → API Keys**:
+
+```json
+{
+  "client_id": "SANDBOX-CLIENT-001",
+  "client_secret": "sk_sandbox_xxxxxxxx",
+  "merchant_id": "MCH-SANDBOX-001"
+}
+```
+
+## Base URL sandbox
+
+```
+https://api-sandbox.example.com
+```
+
+## Simulasi status pembayaran
+
+Di sandbox, gunakan nominal khusus untuk memicu status tertentu:
+
+| Nominal (IDR) | Hasil |
+| --- | --- |
+| `10000` | Pembayaran sukses |
+| `10001` | Pembayaran gagal |
+| `10002` | Pembayaran expired |
+| `10003` | Pembayaran pending |
+
+## Webhook simulator
+
+Uji endpoint webhook Anda tanpa menunggu transaksi nyata:
+
+```bash
+curl -X POST https://api-sandbox.example.com/v1/webhooks/simulate \
+  -H "Authorization: Bearer <sandbox_token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "order_id": "ORD-20240611-001",
+    "status": "SUCCESS"
+  }'
+```
+
+## Postman Collection
+
+Unduh koleksi Postman siap pakai dari dashboard untuk mempercepat eksplorasi API.
+
+Lihat [Libraries](/docs/getting-started/libraries) untuk SDK resmi.

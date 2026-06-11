@@ -1,0 +1,36 @@
+---
+title: Business Verification
+description: Proses verifikasi bisnis merchant
+---
+
+# Business Verification
+
+Sebelum mengakses API production, bisnis Anda harus melalui proses verifikasi. Proses ini memastikan kepatuhan regulasi dan keamanan transaksi.
+
+## Dokumen yang diperlukan
+
+| Dokumen | Keterangan |
+| --- | --- |
+| NIB / SIUP | Nomor Induk Berusaha atau izin usaha |
+| NPWP | Nomor Pokok Wajib Pajak perusahaan |
+| KTP Direktur | Identitas penanggung jawab |
+| Rekening Bank | Rekening atas nama perusahaan |
+
+## Status verifikasi
+
+| Status | Arti |
+| --- | --- |
+| `PENDING` | Dokumen sedang ditinjau |
+| `APPROVED` | Bisnis terverifikasi, sandbox aktif penuh |
+| `REJECTED` | Dokumen ditolak — periksa alasan di dashboard |
+| `REVISION` | Perlu upload ulang dokumen tertentu |
+
+## Timeline
+
+Verifikasi biasanya memakan waktu **3–5 hari kerja**. Anda akan menerima email notifikasi saat status berubah.
+
+:::tip
+Pastikan scan dokumen jelas dan sesuai nama entitas yang terdaftar. Ketidaksesuaian nama adalah penyebab penolakan paling umum.
+:::
+
+Setelah disetujui, lanjut ke [Integration Overview](/docs/getting-started/integration-overview).

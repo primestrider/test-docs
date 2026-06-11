@@ -1,0 +1,57 @@
+---
+title: Binding
+description: Widget pembayaran dengan akun terikat
+---
+
+# Binding Payment Widget
+
+Binding widget memungkinkan user membayar menggunakan akun yang sudah terhubung (bound) ke merchant Anda. User tidak perlu login ulang setiap transaksi.
+
+## Kapan menggunakan binding?
+
+- User sudah pernah menghubungkan akun pembayaran
+- Aplikasi mobile atau web dengan session persisten
+- Pengalaman checkout satu klik (one-tap payment)
+
+## Alur integrasi
+
+1. Redirect user ke halaman binding (sekali saja)
+2. Simpan `binding_token` di backend Anda
+3. Saat checkout, kirim `binding_token` untuk memproses pembayaran
+
+## Buat order binding
+
+```bash
+POST /v1/orders/binding
+```
+
+```json
+{
+  "order_id": "ORD-20240611-001",
+  "amount": 75000,
+  "currency": "IDR",
+  "binding_token": "bt_xxxxxxxx",
+  "description": "Pembayaran pesanan #001"
+}
+```
+
+## Response sukses
+
+```json
+{
+  "order_id": "ORD-20240611-001",
+  "status": "SUCCESS",
+  "paid_at": "2024-06-11T10:05:00+07:00",
+  "transaction_id": "TXN-abc123"
+}
+```
+
+## Status order
+
+| Status | Keterangan |
+| --- | --- |
+| `SUCCESS` | Pembayaran berhasil |
+| `FAILED` | Pembayaran gagal |
+| `PENDING` | Menunggu konfirmasi |
+
+Lihat [Non-Binding](/docs/widget/non-binding) jika user belum pernah menghubungkan akun.

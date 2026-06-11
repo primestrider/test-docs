@@ -1,0 +1,60 @@
+---
+title: FAQ
+description: Pertanyaan yang sering diajukan
+---
+
+# FAQ
+
+Pertanyaan umum seputar integrasi API pembayaran.
+
+## Umum
+
+### Berapa lama proses verifikasi bisnis?
+
+Biasanya 3–5 hari kerja setelah semua dokumen lengkap diunggah.
+
+### Apakah bisa testing tanpa verifikasi?
+
+Ya. Akun sandbox aktif segera setelah registrasi, meski verifikasi bisnis masih berjalan.
+
+### Mata uang apa yang didukung?
+
+Saat ini hanya **IDR (Rupiah)**.
+
+## Pembayaran
+
+### Berapa lama order expired?
+
+Default **30 menit**. Dapat dikonfigurasi hingga maksimal 24 jam via parameter `expires_in`.
+
+### Bagaimana jika user bayar setelah order expired?
+
+Dana akan di-refund otomatis ke sumber pembayaran dalam 1×24 jam.
+
+### Apakah bisa partial payment?
+
+Tidak. Setiap order harus dibayar penuh sesuai nominal.
+
+## Disbursement
+
+### Berapa minimal disbursement?
+
+Minimal **Rp 10.000** per transaksi.
+
+### Berapa lama disbursement diproses?
+
+Instan untuk bank tertentu. Maksimal **1×24 jam** untuk bank lainnya.
+
+## Teknis
+
+### Apakah IP server harus di-whitelist?
+
+Tidak wajib, tetapi disarankan untuk production. Daftarkan IP di dashboard.
+
+### Format timestamp yang digunakan?
+
+ISO 8601 dengan timezone, contoh: `2024-06-11T10:00:00+07:00`
+
+### Di mana melaporkan bug?
+
+Email ke **support@example.com** atau buka tiket di dashboard merchant.

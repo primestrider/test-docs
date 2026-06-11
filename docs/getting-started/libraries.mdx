@@ -1,0 +1,75 @@
+---
+title: Libraries
+description: SDK dan library resmi untuk integrasi
+---
+
+# Libraries
+
+Gunakan SDK resmi untuk mempercepat integrasi dan mengurangi risiko kesalahan signature.
+
+## Node.js
+
+```bash
+npm install @example/payment-sdk
+```
+
+```javascript
+import { PaymentClient } from '@example/payment-sdk';
+
+const client = new PaymentClient({
+  clientId: process.env.CLIENT_ID,
+  clientSecret: process.env.CLIENT_SECRET,
+  environment: 'sandbox',
+});
+
+const order = await client.createOrder({
+  amount: 50000,
+  currency: 'IDR',
+  orderId: 'ORD-001',
+});
+```
+
+## PHP
+
+```bash
+composer require example/payment-sdk
+```
+
+```php
+use Example\Payment\PaymentClient;
+
+$client = new PaymentClient([
+    'client_id' => getenv('CLIENT_ID'),
+    'client_secret' => getenv('CLIENT_SECRET'),
+    'environment' => 'sandbox',
+]);
+
+$order = $client->createOrder([
+    'amount' => 50000,
+    'currency' => 'IDR',
+    'order_id' => 'ORD-001',
+]);
+```
+
+## Java
+
+```xml
+<dependency>
+  <groupId>com.example</groupId>
+  <artifactId>payment-sdk</artifactId>
+  <version>1.2.0</version>
+</dependency>
+```
+
+## Versi yang didukung
+
+| SDK | Versi minimum | Status |
+| --- | --- | --- |
+| Node.js | 18.x | Stable |
+| PHP | 8.1 | Stable |
+| Java | 11 | Stable |
+| Python | 3.9 | Beta |
+
+:::info
+Semua SDK open-source tersedia di [GitHub](https://github.com). Laporkan issue jika menemukan bug.
+:::

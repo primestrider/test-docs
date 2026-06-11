@@ -1,0 +1,47 @@
+---
+title: Integration Overview
+description: Gambaran arsitektur integrasi API
+---
+
+# Integration Overview
+
+Integrasi API pembayaran umumnya melibatkan tiga komponen: **aplikasi frontend**, **server backend merchant**, dan **API gateway** kami.
+
+## Arsitektur
+
+```
+┌─────────────┐     ┌──────────────────┐     ┌─────────────┐
+│   Browser   │────▶│  Merchant Backend │────▶│  Payment API │
+│  / Mobile   │◀────│  (your server)    │◀────│  Gateway     │
+└─────────────┘     └──────────────────┘     └─────────────┘
+                            ▲
+                            │ Webhook
+                            └──────────────────
+```
+
+## Alur pembayaran standar
+
+1. User memilih metode bayar di aplikasi Anda
+2. Backend membuat order via API (`POST /v1/orders`)
+3. User menyelesaikan pembayaran (widget / redirect)
+4. API mengirim webhook ke URL yang Anda daftarkan
+5. Backend memverifikasi signature webhook dan update status order
+
+## Endpoint utama
+
+| Method | Path | Fungsi |
+| --- | --- | --- |
+| `POST` | `/v1/orders` | Buat order pembayaran |
+| `GET` | `/v1/orders/{id}` | Cek status order |
+| `POST` | `/v1/disbursements` | Kirim dana ke rekening |
+| `GET` | `/v1/balance` | Cek saldo merchant |
+
+## Autentikasi
+
+Semua request harus menyertakan header autentikasi. Pilih metode yang sesuai:
+
+- [Asymmetric SNAP](/docs/authentication/asymmetric-snap) — RSA signature (disarankan)
+- [Symmetric SNAP](/docs/authentication/symmetric-snap) — HMAC signature
+- [Open API](/docs/authentication/open-api) — API key + secret
+
+Lanjut ke [Sandbox Tools](/docs/getting-started/sandbox-tools) untuk mulai testing.

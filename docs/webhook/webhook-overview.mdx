@@ -1,0 +1,73 @@
+---
+title: Webhook Overview
+description: Menerima notifikasi real-time dari API
+---
+
+# Webhook Overview
+
+Webhook mengirim notifikasi HTTP POST ke server Anda setiap kali status transaksi berubah. Ini adalah cara yang disarankan untuk memperbarui status order di sistem Anda.
+
+## Daftarkan webhook URL
+
+1. Buka **Dashboard → Settings → Webhooks**
+2. Masukkan URL endpoint HTTPS Anda
+3. Pilih event yang ingin didengarkan
+4. Simpan `webhook_secret` untuk verifikasi signature
+
+## Event yang tersedia
+
+| Event | Trigger |
+| --- | --- |
+| `payment.success` | Pembayaran berhasil |
+| `payment.failed` | Pembayaran gagal |
+| `payment.expired` | Order kedaluwarsa |
+| `disbursement.success` | Disbursement berhasil |
+| `disbursement.failed` | Disbursement gagal |
+
+## Payload contoh
+
+```json
+{
+  "event": "payment.success",
+  "timestamp": "2024-06-11T10:05:00+07:00",
+  "data": {
+    "order_id": "ORD-20240611-001",
+    "transaction_id": "TXN-abc123",
+    "amount": 75000,
+    "status": "SUCCESS"
+  }
+}
+```
+
+## Verifikasi signature
+
+Setiap webhook menyertakan header `X-Webhook-Signature`:
+
+```javascript
+import crypto from 'crypto';
+
+function verifyWebhook(payload, signature, secret) {
+  const expected = crypto
+    .createHmac('sha256', secret)
+    .update(payload)
+    .digest('hex');
+  return crypto.timingSafeEqual(
+    Buffer.from(expected),
+    Buffer.from(signature)
+  );
+}
+```
+
+## Retry policy
+
+Jika server Anda merespons non-2xx, kami akan retry:
+
+| Percobaan | Delay |
+| --- | --- |
+| 1 | Langsung |
+| 2 | 5 menit |
+| 3 | 30 menit |
+| 4 | 2 jam |
+| 5 | 24 jam |
+
+Respons dengan status **200 OK** dalam **5 detik** untuk menghentikan retry.

@@ -1,0 +1,49 @@
+---
+title: Symmetric SNAP
+description: Autentikasi SNAP dengan HMAC signature
+---
+
+# Symmetric SNAP
+
+Metode symmetric menggunakan `client_secret` bersama untuk menghasilkan HMAC-SHA512 signature. Lebih sederhana daripada asymmetric, cocok untuk integrasi cepat.
+
+## Header yang diperlukan
+
+| Header | Contoh |
+| --- | --- |
+| `X-TIMESTAMP` | `2024-06-11T10:00:00+07:00` |
+| `X-SIGNATURE` | HMAC-SHA512 hex digest |
+| `X-CLIENT-KEY` | `SANDBOX-CLIENT-001` |
+| `Content-Type` | `application/json` |
+
+## Membuat signature
+
+```
+stringToSign = HTTP_METHOD + ":" + PATH + ":" + ACCESS_TOKEN + ":" + BODY_HASH + ":" + TIMESTAMP
+signature    = HMAC-SHA512(client_secret, stringToSign)
+```
+
+Contoh (Node.js):
+
+```javascript
+import crypto from 'crypto';
+
+function signRequest({ method, path, token, body, timestamp, clientSecret }) {
+  const bodyHash = crypto.createHash('sha256').update(body).digest('hex').toLowerCase();
+  const stringToSign = `${method}:${path}:${token}:${bodyHash}:${timestamp}`;
+  return crypto.createHmac('sha512', clientSecret).update(stringToSign).digest('hex');
+}
+```
+
+## Contoh request
+
+```bash
+curl -X GET https://api-sandbox.example.com/v1/balance \
+  -H "X-TIMESTAMP: 2024-06-11T10:00:00+07:00" \
+  -H "X-SIGNATURE: <hmac_signature>" \
+  -H "X-CLIENT-KEY: SANDBOX-CLIENT-001"
+```
+
+:::warning
+Rotasi `client_secret` secara berkala. Jika secret bocor, segera regenerate dari dashboard.
+:::

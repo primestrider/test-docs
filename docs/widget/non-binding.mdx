@@ -1,0 +1,55 @@
+---
+title: Non-Binding
+description: Widget pembayaran tanpa akun terikat
+---
+
+# Non-Binding Payment Widget
+
+Non-binding widget untuk user yang belum menghubungkan akun. User akan diminta login dan mengotorisasi pembayaran setiap transaksi.
+
+## Kapan menggunakan non-binding?
+
+- Transaksi pertama kali (belum ada binding)
+- Guest checkout tanpa akun terdaftar
+- Pembayaran sekali pakai (one-time payment)
+
+## Alur integrasi
+
+1. Backend membuat order via API
+2. Dapatkan `payment_url` dari response
+3. Redirect user ke `payment_url`
+4. User menyelesaikan pembayaran di halaman hosted
+5. User di-redirect kembali ke `return_url` Anda
+6. Verifikasi status via webhook atau polling API
+
+## Buat order non-binding
+
+```bash
+POST /v1/orders
+```
+
+```json
+{
+  "order_id": "ORD-20240611-002",
+  "amount": 120000,
+  "currency": "IDR",
+  "payment_method": "EWALLET",
+  "return_url": "https://merchant.com/payment/return",
+  "notify_url": "https://merchant.com/webhook/payment"
+}
+```
+
+## Response
+
+```json
+{
+  "order_id": "ORD-20240611-002",
+  "status": "PENDING",
+  "payment_url": "https://pay.example.com/checkout/ch_xxxx",
+  "expires_at": "2024-06-11T10:30:00+07:00"
+}
+```
+
+:::tip
+Selalu verifikasi status pembayaran di backend melalui webhook, bukan hanya mengandalkan redirect URL.
+:::

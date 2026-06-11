@@ -1,0 +1,32 @@
+---
+title: Introduction
+description: Pengenalan integrasi API pembayaran
+---
+
+# Introduction
+
+Dokumentasi ini menjelaskan cara mengintegrasikan API pembayaran ke aplikasi merchant Anda — mulai dari registrasi bisnis hingga go-live di production.
+
+## Prasyarat
+
+Sebelum memulai integrasi, pastikan Anda memiliki:
+
+- Akun merchant yang sudah terdaftar
+- `client_id` dan `client_secret` dari dashboard
+- Server backend dengan HTTPS (wajib untuk production)
+- Pemahaman dasar REST API dan JSON
+
+## Alur integrasi
+
+1. **Registrasi** — Daftarkan bisnis dan lengkapi data perusahaan
+2. **Verifikasi** — Tim kami memverifikasi dokumen legal bisnis Anda
+3. **Sandbox** — Uji semua skenario pembayaran di lingkungan uji
+4. **Go-Live** — Aktifkan kredensial production setelah lulus UAT
+
+## Konsep utama
+
+- **Merchant** — Entitas bisnis yang menerima pembayaran
+- **Order** — Satu transaksi pembayaran dengan ID unik
+- **Callback / Webhook** — Notifikasi HTTP POST ke server Anda saat status berubah
+
+Lanjut ke [Business Verification](/docs/getting-started/business-verification) untuk memahami proses verifikasi bisnis.

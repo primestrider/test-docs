@@ -1,0 +1,65 @@
+---
+title: Balance
+description: Cek saldo dan kelola dana disbursement
+---
+
+# Balance
+
+Endpoint balance memungkinkan Anda mengecek saldo tersedia untuk disbursement dan riwayat mutasi dana.
+
+## Cek saldo
+
+```bash
+GET /v1/balance
+```
+
+```json
+{
+  "available_balance": 15000000,
+  "pending_balance": 2500000,
+  "currency": "IDR",
+  "updated_at": "2024-06-11T09:00:00+07:00"
+}
+```
+
+## Field response
+
+| Field | Tipe | Deskripsi |
+| --- | --- | --- |
+| `available_balance` | integer | Saldo siap disbursement (sen/IDR) |
+| `pending_balance` | integer | Dana dalam proses settlement |
+| `currency` | string | Mata uang, selalu `IDR` |
+| `updated_at` | string | Waktu update terakhir (ISO 8601) |
+
+## Top-up saldo
+
+Saldo disbursement di-top-up melalui transfer bank ke rekening escrow merchant Anda. Detail rekening tersedia di **Dashboard → Disbursement → Top Up**.
+
+## Riwayat mutasi
+
+```bash
+GET /v1/balance/history?from=2024-06-01&to=2024-06-11&page=1&limit=20
+```
+
+```json
+{
+  "data": [
+    {
+      "id": "MUT-001",
+      "type": "CREDIT",
+      "amount": 5000000,
+      "description": "Settlement batch #42",
+      "created_at": "2024-06-10T08:00:00+07:00"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 20,
+    "total": 45
+  }
+}
+```
+
+:::info
+`pending_balance` biasanya menjadi `available_balance` dalam 1×24 jam setelah settlement batch selesai.
+:::

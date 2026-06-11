@@ -1,0 +1,61 @@
+---
+title: Asymmetric SNAP
+description: Autentikasi SNAP dengan RSA signature
+---
+
+# Asymmetric SNAP
+
+Metode autentikasi asymmetric menggunakan pasangan kunci RSA. Merchant menandatangani setiap request dengan **private key**, dan gateway memverifikasi dengan **public key** yang Anda daftarkan.
+
+## Generate key pair
+
+```bash
+openssl genrsa -out private.pem 2048
+openssl rsa -in private.pem -pubout -out public.pem
+```
+
+Upload `public.pem` ke dashboard. Simpan `private.pem` dengan aman di server Anda — jangan pernah diekspos ke client.
+
+## Header yang diperlukan
+
+| Header | Contoh |
+| --- | --- |
+| `X-TIMESTAMP` | `2024-06-11T10:00:00+07:00` |
+| `X-SIGNATURE` | Base64-encoded RSA-SHA256 signature |
+| `X-CLIENT-KEY` | `SANDBOX-CLIENT-001` |
+| `Content-Type` | `application/json` |
+
+## Membuat signature
+
+String yang ditandatangani:
+
+```
+{HTTP_METHOD}:{PATH}:{ACCESS_TOKEN}:{BODY_HASH}:{TIMESTAMP}
+```
+
+Contoh implementasi (Node.js):
+
+```javascript
+import crypto from 'crypto';
+
+function signRequest({ method, path, token, body, timestamp, privateKey }) {
+  const bodyHash = crypto.createHash('sha256').update(body).digest('hex').toLowerCase();
+  const stringToSign = `${method}:${path}:${token}:${bodyHash}:${timestamp}`;
+  const sign = crypto.createSign('RSA-SHA256');
+  sign.update(stringToSign);
+  return sign.sign(privateKey, 'base64');
+}
+```
+
+## Contoh request
+
+```bash
+curl -X POST https://api-sandbox.example.com/v1/orders \
+  -H "X-TIMESTAMP: 2024-06-11T10:00:00+07:00" \
+  -H "X-SIGNATURE: <generated_signature>" \
+  -H "X-CLIENT-KEY: SANDBOX-CLIENT-001" \
+  -H "Content-Type: application/json" \
+  -d '{"amount": 50000, "order_id": "ORD-001"}'
+```
+
+Lihat juga [Symmetric SNAP](/docs/authentication/symmetric-snap) untuk alternatif HMAC.

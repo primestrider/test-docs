@@ -1,0 +1,54 @@
+---
+title: Redirect Payment
+description: Pembayaran via redirect ke halaman hosted
+---
+
+# Redirect Payment
+
+Redirect payment mengarahkan user ke halaman pembayaran hosted kami. Cocok untuk merchant yang tidak ingin mengelola UI pembayaran sendiri.
+
+## Parameter redirect
+
+| Parameter | Wajib | Deskripsi |
+| --- | --- | --- |
+| `order_id` | Ya | ID unik order di sistem Anda |
+| `amount` | Ya | Nominal dalam IDR |
+| `return_url` | Ya | URL redirect setelah pembayaran |
+| `notify_url` | Ya | URL webhook notifikasi |
+| `description` | Tidak | Deskripsi transaksi |
+
+## Contoh redirect URL
+
+Setelah order dibuat, arahkan user ke:
+
+```
+https://pay.example.com/checkout/ch_abc123?order_id=ORD-001
+```
+
+## Return URL parameters
+
+Setelah pembayaran, user diarahkan ke `return_url` dengan query params:
+
+```
+https://merchant.com/payment/return?order_id=ORD-001&status=SUCCESS&signature=<sig>
+```
+
+Verifikasi `signature` sebelum menampilkan halaman sukses:
+
+```javascript
+function verifyReturnSignature({ orderId, status, signature, clientSecret }) {
+  const expected = hmacSha256(`${orderId}:${status}`, clientSecret);
+  return expected === signature;
+}
+```
+
+## Embed di mobile app
+
+Untuk aplikasi mobile, buka `payment_url` di in-app browser (WebView) dan tangkap redirect ke `return_url` scheme kustom Anda.
+
+```kotlin
+// Android — contoh
+webView.loadUrl(paymentUrl)
+```
+
+Lihat [Webhook Overview](/docs/webhook/webhook-overview) untuk menangani notifikasi async.

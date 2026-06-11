@@ -1,0 +1,56 @@
+---
+title: Open API
+description: Autentikasi menggunakan API key
+---
+
+# Open API
+
+Open API menggunakan kombinasi **API Key** dan **Bearer Token** untuk autentikasi. Metode ini cocok untuk integrasi server-to-server yang tidak memerlukan signature per-request.
+
+## Mendapatkan API Key
+
+1. Login ke dashboard merchant
+2. Buka **Settings → API Keys**
+3. Klik **Generate New Key**
+4. Simpan `api_key` dan `api_secret` — secret hanya ditampilkan sekali
+
+## Autentikasi
+
+### Langkah 1: Dapatkan access token
+
+```bash
+curl -X POST https://api-sandbox.example.com/v1/auth/token \
+  -H "Content-Type: application/json" \
+  -d '{
+    "api_key": "pk_sandbox_xxxx",
+    "api_secret": "sk_sandbox_xxxx"
+  }'
+```
+
+Response:
+
+```json
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIs...",
+  "expires_in": 3600,
+  "token_type": "Bearer"
+}
+```
+
+### Langkah 2: Gunakan token di request
+
+```bash
+curl -X POST https://api-sandbox.example.com/v1/orders \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIs..." \
+  -H "Content-Type: application/json" \
+  -d '{"amount": 50000, "order_id": "ORD-001"}'
+```
+
+## Rate limit
+
+| Lingkungan | Limit |
+| --- | --- |
+| Sandbox | 100 req/menit |
+| Production | 1000 req/menit |
+
+Token berlaku **60 menit**. Implementasikan refresh otomatis di backend Anda.
